@@ -34,6 +34,11 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
+[tool.ruff.lint.per-file-ignores]
+# typer's default-argument API (typer.Option(...) as a default value) is the intended
+# usage, niet de bug die B008 doorgaans vangt.
+"src/keizersysteem/cli.py" = ["B008"]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true
